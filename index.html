@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nossa História 💕</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #fff8f8;
+      color: #444;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    header { padding: 40px 20px 20px; }
+    h1 { color: #e67aa0; font-size: 2.5em; }
+
+    .section {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 25px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .section.show {
+      opacity: 1;
+    }
+
+    .section h2 { color: #e67aa0; }
+
+    button {
+      background: #e67aa0;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 1.1em;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin: 10px;
+    }
+
+    button:hover { background: #d4628c; }
+
+    .heart {
+      position: fixed;
+      font-size: 24px;
+      color: #e67aa0;
+      animation: fall 3s linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .final-message {
+      font-size: 1.5em;
+      color: #e67aa0;
+      margin-top: 20px;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .final-message.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Nossa História 💕</h1>
+    <p>João & Bianca</p>
+  </header>
+
+  <div id="storyContainer" class="section show">
+    <h2>Bem-vinda, meu amor 💗</h2>
+    <p>Prepare-se pra reviver nossos melhores momentos...</p>
+    <button id="startBtn">Começar nossa história</button>
+  </div>
+
+  <script>
+    const storyContainer = document.getElementById("storyContainer");
+    const startBtn = document.getElementById("startBtn");
+
+    let currentIndex = 0;
+
+    const stories = [
+      { title: "Nossa primeira interação 💬", text: "Foi engraçado eu te zoando pela tua nota na prova de física... quem diria que uma brincadeira levaria ao namoro perfeito 💞" },
+      { title: "Primeiro beijo 💋", text: "Uma aposta falsa entre amigos que levou a uma explosão de sentimentos." },
+      { title: "Primeiro encontro 🍟", text: "O cinema deu errado, mas as batatas e as conversas renderam risadas inesquecíveis." },
+      { title: "Primeira viagem à praia 🌊", text: "Mesmo com o problema do banheiro, nos divertimos como nunca — foi uma lembrança que levamos com carinho." },
+      { title: "Momentos de apoio ❤️", text: "Estivemos juntos em tudo: alegrias, desafios, conquistas. Nos fortalecemos a cada passo." },
+      { title: "Viagem a Maceió 🌅", text: "A melhor semana da minha vida, ao lado do amor da minha vida. Inesquecível!" },
+      { title: "Te amo 💗", text: "Cada lembrança com você é um presente. Clique abaixo pra ver o quanto te amo! 💞", final: true }
+    ];
+
+    function showStory(index) {
+      const story = stories[index];
+      // fade out
+      storyContainer.classList.remove("show");
+      setTimeout(() => {
+        let html = `
+          <h2>${story.title}</h2>
+          <p>${story.text}</p>
+          <div class="controls">
+        `;
+        if (index > 0) html += `<button id="prevBtn">Anterior</button>`;
+        if (index < stories.length - 1) html += `<button id="nextBtn">Próximo 💕</button>`;
+        if (story.final) html += `<button id="loveButton">Chuva de corações 💖</button>`;
+        html += `</div>`;
+        storyContainer.innerHTML = html;
+        storyContainer.classList.add("show"); // fade in
+
+        if (document.getElementById("prevBtn")) {
+          document.getElementById("prevBtn").addEventListener("click", () => { currentIndex--; showStory(currentIndex); });
+        }
+
+        if (document.getElementById("nextBtn")) {
+          document.getElementById("nextBtn").addEventListener("click", () => { currentIndex++; showStory(currentIndex); });
+        }
+
+        if (document.getElementById("loveButton")) {
+          document.getElementById("loveButton").addEventListener("click", () => {
+            // Chuva de corações
+            for (let i = 0; i < 30; i++) {
+              const heart = document.createElement("div");
+              heart.classList.add("heart");
+              heart.textContent = "💖";
+              heart.style.left = Math.random() * 100 + "vw";
+              heart.style.animationDuration = 2 + Math.random() * 3 + "s";
+              document.body.appendChild(heart);
+              setTimeout(() => heart.remove(), 3000);
+            }
+
+            // Mensagem final com fade
+            let finalMsg = document.createElement("div");
+            finalMsg.classList.add("final-message");
+            storyContainer.appendChild(finalMsg);
+
+            const inicioNamoro = new Date(2023, 8, 2, 0, 0, 0); // 02/09/2023
+
+            function atualizarCronometro() {
+              const agora = new Date();
+              let diff = agora - inicioNamoro;
+
+              const msPorSegundo = 1000;
+              const msPorMinuto = msPorSegundo * 60;
+              const msPorHora = msPorMinuto * 60;
+              const msPorDia = msPorHora * 24;
+              const msPorMes = msPorDia * 30.44;
+              const msPorAno = msPorDia * 365.25;
+
+              const anos = Math.floor(diff / msPorAno);
+              diff -= anos * msPorAno;
+
+              const meses = Math.floor(diff / msPorMes);
+              diff -= meses * msPorMes;
+
+              const dias = Math.floor(diff / msPorDia);
+              diff -= dias * msPorDia;
+
+              const horas = Math.floor(diff / msPorHora);
+              diff -= horas * msPorHora;
+
+              const minutos = Math.floor(diff / msPorMinuto);
+              diff -= minutos * msPorMinuto;
+
+              const segundos = Math.floor(diff / msPorSegundo);
+
+              finalMsg.innerHTML = `
+                Eu te amo mais do que tudo! 💞<br>
+                Estamos juntos há ${anos} anos, ${meses} meses, ${dias} dias, ${horas} horas, ${minutos} minutos e ${segundos} segundos! ⏳
+              `;
+              finalMsg.classList.add("show");
+            }
+
+            atualizarCronometro();
+            setInterval(atualizarCronometro, 1000);
+          });
+        }
+      }, 300); // tempo do fade out
+    }
+
+    startBtn.addEventListener("click", () => {
+      storyContainer.classList.remove("show");
+      setTimeout(() => {
+        storyContainer.innerHTML = "";
+        showStory(currentIndex);
+      }, 300);
+    });
+  </script>
+</body>
+</html>
+
